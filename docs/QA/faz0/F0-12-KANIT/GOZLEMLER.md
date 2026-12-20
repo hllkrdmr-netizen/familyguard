@@ -21,4 +21,11 @@ Tüm koordinatlar yapay; konum izni istenmedi.
 ## Zayıf ağ testi — engel (20.12.2026)
 - iOS 27.0.1 Geliştirici menüsünde Network Link Conditioner bulunamadı.
 - Xcode 27.2'de "Devices and Simulators" penceresi yok; yerine "Device Hub" uygulaması geldi. Device Conditions (ağ koşulu) seçeneği proje sahibi tarafından bulunamadı.
-- Kontrollü zayıf ağ testi şimdilik yapılamadı. Önce bağlantı kesilip gelme testi (uçak modu) yapılıyor; zayıf ağ için alternatif yöntem ürün direktörüne sunulacak.
+- **Çözüldü:** Telefon Türkçe olduğu için araç "Ayarlar > Geliştirici > Ağ Bağlantısı Düzeltici" adıyla bulunuyor (Network Link Conditioner). Test bununla yapıldı.
+
+## 07 — Zayıf ağ: "Very Bad Network" profili
+Dosyalar: 07-zayif-ag-very-bad-network.png, 07-gunluk-very-bad-network.txt
+- Daha önce gidilmemiş bir bölgeye kaydırıldı. Günlük: yükleme 1024,54 sn'de başladı → 1031,20 sn'de ilk parça (6,7 sn) → 1043,53 sn'de ikinci parça (toplam ~19 sn). Hata ("yüklenemedi") olayı yok; harita sonunda yüklendi (ekran görüntüsü).
+- Proje sahibi gözlemi: harita uzun süre yüklenmiyor gibi görünüyor.
+- **Bulgu:** Ağ durumu göstergesi tüm süre boyunca "Bağlı (Wi-Fi)" dedi. NWPathMonitor yalnızca bağlantının var/yok olduğunu söyler, yavaşlığı algılamaz. Gerçek uygulamada "zayıf bağlantı" bilgisi yol durumundan değil, veri gecikmesinden/tazelikten çıkarılmalı (SPEC tazelik eşikleri, F0-15 ile ilişkili).
+- Üretim etkisi: harita karoları yüklenmese bile aile üyelerinin konum işaretleri ve bilgi paneli gösterilmeye devam etmeli (işaretler ağdan bağımsız çizilir; 07'de işaretler bölgede olmadığı için görünmüyor).
