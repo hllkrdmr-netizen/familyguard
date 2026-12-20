@@ -15,7 +15,7 @@ Her ikisinde dokunsal geri bildirim var; VoiceOver duyuruları (geri sayım, ipt
 VoiceOver'da basılı tutma: "çift dokun ve basılı tut" hareketiyle yapılır; ayrıca kısayol eylemi bilerek eklenmedi (davranış gözlemlenecek).
 
 ## Ölçülenler
-- **Görev süresi:** "Görev: şimdi tetikle" düğmesinden tetiklenmeye kadar geçen süre (yardımın gecikmesi).
+- **Görev süresi:** "5 görevlik seri" başlatılınca uygulama 1,5–3,5 sn rastgele aralıklarla büyük turuncu **ŞİMDİ TETİKLE** gösterir ve titreşir. Ölçülen: **tepki** (görev → düğmeye ilk temas) ve **toplam** (görev → tetiklenme = yardımın gecikmesi). Gösterge sabit yükseklikte; düğme yer değiştirmez.
 - **Başlama / iptal / tetikleme sayıları** (yöntem başına).
 - **Cep testi (30 sn):** Ekran açık telefon cepteyken yürünür; kendiliğinden başlama ve tetiklenme sayılır (yanlışlıkla tetiklenme). Bu sürede ekran kilitlenmez.
 - Her olay koşuluyla kaydedilir: tek el (elle işaretlenir), VoiceOver (otomatik), yazı boyutu (otomatik).
@@ -24,10 +24,10 @@ VoiceOver'da basılı tutma: "çift dokun ve basılı tut" hareketiyle yapılır
 ## Deneme protokolü (her cihazda, her yöntem için)
 | # | Koşul | Tekrar |
 |---|---|---|
-| 1 | Normal, iki el | 5 görev |
-| 2 | Tek el (Ayarlar'da işaretle), telefon tek elde, başparmakla | 5 görev |
-| 3 | Büyük yazı (Ayarlar > Erişilebilirlik > Ekran ve Metin Boyutu > Daha Büyük Metin, en büyük) | 3 görev + ekran görüntüsü |
-| 4 | VoiceOver açık | 3 görev |
+| 1 | Normal, iki el | 1 seri (5 görev) |
+| 2 | Tek el (Ayarlar'da işaretle), telefon tek elde, başparmakla | 1 seri |
+| 3 | Büyük yazı (Ayarlar > Erişilebilirlik > Ekran ve Metin Boyutu > Daha Büyük Metin, en büyük) | 1 seri + ekran görüntüsü |
+| 4 | VoiceOver açık | 1 seri |
 | 5 | Cep testi | 1 × 30 sn yürüyüş |
 | 6 | Kasıtlı iptal (yanlışlıkla bastım senaryosu) | 3 kez başlat-iptal |
 

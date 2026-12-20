@@ -18,11 +18,14 @@ struct ContentView: View {
                 }
             }
             .pickerStyle(.segmented)
-            .disabled(store.pocketRemaining != nil)
+            .disabled(store.pocketRemaining != nil || store.seriesRemaining != nil)
 
             HStack(spacing: 8) {
-                Button("Görev: şimdi tetikle") { store.startPrompt() }
-                    .buttonStyle(.borderedProminent)
+                Button(store.seriesRemaining.map { "Seri: kalan \($0)" } ?? "5 görevlik seri") {
+                    store.startSeries()
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(store.seriesRemaining != nil || store.pocketRemaining != nil)
                 Button(store.pocketRemaining.map { "Cep testi \($0)" } ?? "Cep testi (30 sn)") {
                     store.startPocketTest()
                 }
@@ -32,6 +35,9 @@ struct ContentView: View {
             .font(.callout)
 
             Spacer(minLength: 0)
+
+            promptIndicator
+                .frame(height: 64)   // sabit yükseklik: görev çıkınca düğme yer değiştirmesin
 
             sosControl
                 .id(controlID)
@@ -77,6 +83,27 @@ struct ContentView: View {
     /// Ayar değişince düğmenin iç durumu sıfırlansın.
     private var controlID: String {
         "\(store.method.rawValue)-\(store.holdSeconds)-\(store.countdownSeconds)"
+    }
+
+    /// Görev göstergesi: seri sırasında "ŞİMDİ TETİKLE" büyük ve turuncu çıkar.
+    @ViewBuilder
+    private var promptIndicator: some View {
+        if store.promptDate != nil {
+            Text("ŞİMDİ TETİKLE")
+                .font(.largeTitle.bold())
+                .foregroundStyle(.white)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity)
+                .background(.orange, in: RoundedRectangle(cornerRadius: 14))
+        } else if store.waitingForPrompt {
+            Text("Bekle…")
+                .font(.title2.bold())
+                .foregroundStyle(.secondary)
+                .padding(.vertical, 10)
+                .frame(maxWidth: .infinity)
+        } else {
+            Color.clear
+        }
     }
 
     private var header: some View {
@@ -171,7 +198,7 @@ struct ResultsView: View {
                 }
                 Section("Görev sonuçları (\(results.count))") {
                     ForEach(results) { result in
-                        Text(String(format: "%@ · %.2f sn · %@", result.method.rawValue, result.seconds, result.conditions))
+                        Text(String(format: "%@ · tepki %@ sn · toplam %.2f sn · %@", result.method.rawValue, result.reaction.map { String(format: "%.2f", $0) } ?? "-", result.seconds, result.conditions))
                             .font(.caption)
                     }
                 }

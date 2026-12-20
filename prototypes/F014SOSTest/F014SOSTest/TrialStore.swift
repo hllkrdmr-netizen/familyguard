@@ -14,6 +14,7 @@ enum TriggerMethod: String, CaseIterable, Identifiable {
 struct TriggerResult: Identifiable {
     let id = UUID()
     let method: TriggerMethod
+    let reaction: Double?
     let seconds: Double
     let conditions: String
 }
@@ -41,6 +42,10 @@ final class TrialStore: ObservableObject {
     @Published private(set) var pocketRemaining: Int?
     @Published private(set) var lastMessage = "Hazır. Hiçbir yere SOS gönderilmez."
     @Published private(set) var triggeredBanner = false
+    @Published private(set) var seriesRemaining: Int?
+    @Published private(set) var waitingForPrompt = false
+
+    private var currentReaction: Double?
 
     private var logLines: [String] = []
     private var pocketTimer: Timer?
@@ -71,7 +76,28 @@ final class TrialStore: ObservableObject {
 
     // MARK: Görev
 
+    /// Otomatik seri: her tetiklemeden sonra 1,5–3,5 sn içinde yeni görev çıkar.
+    func startSeries(count: Int = 5) {
+        guard seriesRemaining == nil else { return }
+        seriesRemaining = count
+        log("Seri başladı (\(count) görev) · \(method.rawValue) · \(conditionsText)")
+        schedulePrompt()
+    }
+
+    private func schedulePrompt() {
+        waitingForPrompt = true
+        lastMessage = "Bekle… görev birkaç saniye içinde çıkacak."
+        let delay = Double.random(in: 1.5...3.5)
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in
+            guard let self, self.seriesRemaining != nil else { return }
+            self.waitingForPrompt = false
+            self.startPrompt()
+        }
+    }
+
     func startPrompt() {
+        currentReaction = nil
+        UIImpactFeedbackGenerator(style: .heavy).impactOccurred()
         promptDate = Date()
         lastMessage = "GÖREV: Şimdi SOS'u tetikle (\(method.rawValue))"
         log("Görev başladı · \(method.rawValue) · \(conditionsText)")
@@ -85,7 +111,13 @@ final class TrialStore: ObservableObject {
             counter.starts += 1
             if pocketRemaining != nil { counter.pocketStarts += 1 }
         }
-        log("\(method.rawValue): başladı · \(conditionsText)")
+        var text = "\(method.rawValue): başladı"
+        if let promptDate, currentReaction == nil {
+            let reaction = Date().timeIntervalSince(promptDate)
+            currentReaction = reaction
+            text += String(format: " · tepki %.2f sn", reaction)
+        }
+        log(text + " · " + conditionsText)
     }
 
     func recordCancel(_ method: TriggerMethod, elapsed: Double) {
@@ -103,9 +135,24 @@ final class TrialStore: ObservableObject {
         var text = "\(method.rawValue): TETİKLENDİ (test — gönderilmedi)"
         if let promptDate {
             let seconds = Date().timeIntervalSince(promptDate)
-            results.append(TriggerResult(method: method, seconds: seconds, conditions: conditionsText))
+            results.append(TriggerResult(method: method, reaction: currentReaction, seconds: seconds, conditions: conditionsText))
             text += String(format: " · görevden tetiklemeye %.2f sn", seconds)
             self.promptDate = nil
+            currentReaction = nil
+            if let remaining = seriesRemaining {
+                if remaining <= 1 {
+                    seriesRemaining = nil
+                    log("Seri bitti · \(method.rawValue)")
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { [weak self] in
+                        self?.lastMessage = "Seri bitti. Sonuçlar'dan bakabilirsin."
+                    }
+                } else {
+                    seriesRemaining = remaining - 1
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
+                        self?.schedulePrompt()
+                    }
+                }
+            }
         }
         lastMessage = text
         log(text + " · " + conditionsText)
@@ -151,12 +198,18 @@ final class TrialStore: ObservableObject {
     func summaryLines() -> [String] {
         TriggerMethod.allCases.map { method in
             let c = counter(method)
-            let times = results.filter { $0.method == method }.map(\.seconds)
+            let methodResults = results.filter { $0.method == method }
+            let times = methodResults.map(\.seconds)
+            let reactions = methodResults.compactMap(\.reaction)
             var line = "\(method.rawValue): başlama \(c.starts) · iptal \(c.cancels) · tetikleme \(c.triggers)"
             if !times.isEmpty {
                 let average = times.reduce(0, +) / Double(times.count)
-                line += String(format: " · görev n=%ld ort %.2f sn (min %.2f, maks %.2f)",
+                line += String(format: " · görev n=%ld toplam ort %.2f sn (min %.2f, maks %.2f)",
                                times.count, average, times.min() ?? 0, times.max() ?? 0)
+            }
+            if !reactions.isEmpty {
+                let average = reactions.reduce(0, +) / Double(reactions.count)
+                line += String(format: " · tepki ort %.2f sn", average)
             }
             line += " · cep: başlama \(c.pocketStarts), tetikleme \(c.pocketTriggers)"
             return line
@@ -181,7 +234,8 @@ final class TrialStore: ObservableObject {
         lines.append("")
         lines.append("Görev sonuçları:")
         for result in results {
-            lines.append(String(format: "%@ · %.2f sn · %@", result.method.rawValue, result.seconds, result.conditions))
+            let reaction = result.reaction.map { String(format: "%.2f", $0) } ?? "-"
+            lines.append(String(format: "%@ · tepki %@ sn · toplam %.2f sn · %@", result.method.rawValue, reaction, result.seconds, result.conditions))
         }
         lines.append("")
         lines.append("Olay günlüğü:")

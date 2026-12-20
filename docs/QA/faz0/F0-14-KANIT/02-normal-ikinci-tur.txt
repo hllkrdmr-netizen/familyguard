@@ -1,0 +1,58 @@
+F0-14 SOS tetikleme test prototipi — kanıt metni
+Cihaz: iPhone18,2 · iOS 27.0.1
+Ayarlar: basılı tutma 2.0 sn · iptal penceresi 3 sn
+
+Özet:
+Basılı tutma: başlama 11 · iptal 0 · tetikleme 11 · görev n=2 ort 4.22 sn (min 3.07, maks 5.38) · cep: başlama 0, tetikleme 0
+Dokun + iptal: başlama 10 · iptal 0 · tetikleme 10 · cep: başlama 0, tetikleme 0
+
+Görev sonuçları:
+Basılı tutma · 3.07 sn · tek el: hayır · VoiceOver: kapalı · yazı: small
+Basılı tutma · 5.38 sn · tek el: hayır · VoiceOver: kapalı · yazı: small
+
+Olay günlüğü:
+[    0.00 sn] Uygulama açıldı · iPhone18,2 · iOS 27.0.1
+[  131.15 sn] Görev başladı · Basılı tutma · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  132.21 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  134.22 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · görevden tetiklemeye 3.07 sn · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  150.61 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  153.61 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  194.16 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  197.16 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  200.05 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  203.05 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  206.41 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  209.41 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  211.51 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  214.51 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  218.48 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  220.49 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  223.64 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  225.64 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  228.19 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  230.19 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  233.64 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  235.64 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  237.94 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  239.95 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  412.12 sn] Görev başladı · Basılı tutma · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  415.50 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  417.50 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · görevden tetiklemeye 5.38 sn · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  422.66 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  424.66 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  427.05 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  429.05 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  431.80 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  433.80 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  435.88 sn] Basılı tutma: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  437.88 sn] Basılı tutma: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  440.80 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  443.80 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  446.70 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  449.70 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  453.10 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  456.10 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  458.27 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  461.27 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  463.67 sn] Dokun + iptal: başladı · tek el: hayır · VoiceOver: kapalı · yazı: small
+[  466.67 sn] Dokun + iptal: TETİKLENDİ (test — gönderilmedi) · tek el: hayır · VoiceOver: kapalı · yazı: small
