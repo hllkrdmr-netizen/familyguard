@@ -11,6 +11,7 @@
 | Faz 0 ilerlemesi | 0/19 PASS |
 | Görev 001 (ücretsiz hazırlık) | RAPOR KABUL EDİLDİ; doğrulama eki KABUL EDİLDİ; doğrulama eki 2 KOŞULLU KABUL EDİLDİ ve düzeltildi (`docs/QA/faz0/GOREV-001-DOGRULAMA-EKI-2.md`) |
 | Marka seçimi | BEKLİYOR — Wingfold koşullu birinci, Eavely koşullu yedek; iç kod adı FamilyGuard |
+| Marka tescili | **YAPILMAYACAK** (proje sahibi kararı, 20.12.2026). Önerilen ücretsiz alternatif: TÜRKPATENT, EUIPO ve USPTO veritabanlarında ücretsiz ön arama (tescil değildir). Ürün direktörüne bildirilecek. |
 | Hukuki uygunluk | BEKLİYOR |
 | Faz D tasarım | DEVAM EDİYOR — proje sahibi ve ürün direktörü ebeveyn ana ekranı için 3 konsept hazırlıyor |
 | Üretim kodlaması | BAŞLANMADI |
