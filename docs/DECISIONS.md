@@ -27,6 +27,7 @@ Kayıt türleri: **[TAM METİN]** ürün direktörünün dosya olarak ilettiği 
 | Rev4 Kabul | Revizyon 4 kabulü ve Faz 0 hazırlık onayı | Tam metin |
 | Görev 001 | Faz 0 ücretsiz hazırlık talimatı | Tam metin |
 | Görev 001 Denetimi | Kanal güvenlik sürümü, iOS 17 test stratejisi, cihaz içi ölçüm | Tam metin |
+| Doğrulama Eki 2 Değerlendirmesi | CLServiceSession açık/örtük oturum, Grace Period ortamı, Premium durum kodları | Özet |
 | Görev 001 Doğrulama Eki Onayı | Apple doğrulamaları, yeniden başlatma ve bölge izleme, App Attest geçici kimlik, CLServiceSession, APNs, HetrixTools | Tam metin |
 
 
@@ -3603,3 +3604,16 @@ Proje sahibinden beklenen Mac ortam bilgileri ve diğer girdiler gelmeden kurulu
 Yeni ürün özelliği veya araştırma turu başlatma.
 
 **DOĞRULAMA EKİ ONAYLANDI.**
+
+
+---
+
+## GÖREV 001 DOĞRULAMA EKİ 2 — ÜRÜN DİREKTÖRÜ DEĞERLENDİRMESİ (20.12.2026) [ÖZET KAYIT]
+
+- Karar: **Koşullu kabul.** Teknik yaklaşım doğru.
+- CLServiceSession iOS 18+ ve iOS 17 alternatif mimarisi kabul. Açık oturumun her durumda zorunlu olduğu varsayılmayacak; F0-07'de açık ve örtük oturum karşılaştırılacak.
+- CLMonitor güvenilirlik riski gerçek cihaz testi gerektirir; didVisit iOS 26 riski BELİRSİZ kalır. didVisit için doğrudan başlık bağlantısı kaydedilmeli (Claude: doğrudan bağlantı bulunamadı; konu listesi sayfası kaydedildi).
+- Grace Period 3/16/28 gün ve 60 gün billing retry kabul. **Düzeltme:** Grace Period yalnızca "Yalnızca Sandbox" veya "Production ve Sandbox" ortamında açılabilir; önce Sandbox testi.
+- Premium erişimi App Store Server API durumlarına göre: 1 Active açık, 2 Expired kapalı, 3 Billing Retry tek başına hak sağlamaz, 4 Billing Grace Period açık, 5 Revoked kapalı. Eksik bildirim hakkı yanlışlıkla kesmemeli; doğrulama başarısızlığı süresiz Premium'a dönüşmemeli. Periyodik mutabakat zorunlu.
+- Server Notifications V2: F0-13 beklenecek.
+- Faz 0: 0/19 PASS korunur; iOS 17 desteği sürer; Grace Period süresi henüz seçilmez; gerçek cihaz ve Sandbox kanıtı olmadan hiçbir test PASS sayılmaz.

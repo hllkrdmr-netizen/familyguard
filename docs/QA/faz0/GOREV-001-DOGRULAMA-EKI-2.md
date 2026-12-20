@@ -29,17 +29,20 @@ Kaynaklar:
 - iOS 17 yolu: `CLLocationManager` (standart güncellemeler, significant change, visits), `CLMonitor` ve `CLBackgroundActivitySession` (hepsi iOS 17'de mevcut).
 - İki yollu mimari (iOS 17 / iOS 18+) F0-01 ve F0-07'de ayrı ayrı test edilmelidir.
 
+### 1.2a Açık ve örtük oturum (ürün direktörü kararı, 20.12.2026)
+Apple iOS 18'de açık (`CLServiceSession` nesnesi) ve örtük (konum API'si kullanılırken sistemin oluşturduğu) oturumları destekler. Açık oturumun her durumda zorunlu olduğu varsayılmayacak; **F0-07'de iki davranış karşılaştırılacaktır.** Kaynak: https://developer.apple.com/videos/play/wwdc2024/10212/
+
 ### 1.3 ⚠️ Risk — iOS 18 ve sonrasında bölge izleme güvenilirliği (BELİRSİZ)
 Apple Developer Forums'ta birden çok geliştirici şunları bildirmiştir:
 - iOS 18 sonrasında CLMonitor ile giriş/çıkış olaylarının güvenilirliğinin düştüğü ve aktif bir `CLServiceSession` gerekmiş gibi göründüğü.
-- iOS 26 güncellemelerinden sonra `didVisit` olaylarının güvenilir biçimde gelmediği.
+- iOS 26 güncellemelerinden sonra `didVisit` olaylarının güvenilir biçimde gelmediği (başlık: "CLLocationManager didVisit no longer invoked reliably after iOS 26 updates", Ekim 2025). **Doğrudan başlık bağlantısı bulunamadı;** yalnızca forumun konu listesi sayfalarında görüldü. Bu nedenle BELİRSİZ risk olarak kalır.
 
 Bunlar forum bildirimleridir; Apple'ın resmî kabulü değildir. Apple DTS mühendisi bir başlıkta davranışın eski API'lerle büyük ölçüde aynı olduğunu söylemiştir. **Etkisi:** F0-07 (bölge bütçesi), F0-08 (bölge doğruluğu) ve F0-15 (hareketsizlik bilgisi için Visits) testleri iOS 17 ve güncel iOS'ta ayrı ayrı yapılmalıdır. Şartnamedeki "%90 / 5 dk" hedefi gerçek cihazda ölçülmeden kabul edilmemelidir.
 
 Kaynaklar:
 - https://developer.apple.com/forums/thread/768373
 - https://developer.apple.com/forums/thread/757363
-- https://developer.apple.com/forums/tags/core-location?page=2
+- https://developer.apple.com/forums/tags/core-location/?page=3 (didVisit başlığının listelendiği sayfa)
 
 ---
 
@@ -48,7 +51,9 @@ Kaynaklar:
 ### 2.1 Doğrulanan bilgiler
 - Billing Grace Period App Store Connect'te **uygulama bazında** açılır ve uygulamadaki bütün otomatik yenilenen aboneliklere uygulanır; tek bir ürün için ayrı ayarlanamaz.
 - Süre seçenekleri: **3, 16 veya 28 gün** (aylık ve yıllık aboneliklerde seçilen süre aynen uygulanır).
-- Seçim yalnızca production ürünlerine uygulanır; sandbox'ta yenileme hızları farklıdır.
+- 3/16/28 gün süre seçimi production ürünlerine uygulanır; sandbox'ta yenileme hızları ayrıca ayarlanır.
+- **Yenileme türü (adım 5):** "Bütün yenilemeler" (ücretsiz deneme veya teklifin ücretliye geçişi dahil) ya da "Yalnızca ücretliden ücretliye yenilemeler".
+- **Sunucu ortamı (adım 6) — DÜZELTME:** Grace Period yalnızca iki biçimde açılabilir: **"Yalnızca Sandbox"** veya **"Production ve Sandbox"**. Ürün direktörü kararı: önce yalnızca Sandbox'ta açılıp test edilecek.
 - Ödeme sorunu yaşayan abonelik, App Store'un **60 güne kadar** yenilemeyi denediği "billing retry" durumuna girer. Grace Period yalnızca bu sürenin başındaki erişim penceresidir.
 - Uygulama, kullanıcıyı cihazdaki ödeme bilgileri sayfasına yönlendirebilir: `https://apps.apple.com/account/billing`
 - StoreKit 2'de grace period bitiş tarihi `Product.SubscriptionInfo.RenewalInfo.gracePeriodExpirationDate` alanından okunur.
@@ -69,8 +74,20 @@ Kaynaklar:
 - https://developer.apple.com/forums/thread/792548
 - https://developer.apple.com/forums/thread/756384
 
+### 2.2a Premium erişimi — App Store Server API durum kodları (ürün direktörü kararı, 20.12.2026)
+| Durum kodu | Anlamı | Premium erişimi |
+|---|---|---|
+| 1 | Active | Açık |
+| 2 | Expired | Kapalı |
+| 3 | Billing Retry | **Tek başına hak sağlamaz** |
+| 4 | Billing Grace Period | Açık |
+| 5 | Revoked | Kapalı |
+
+- Eksik veya geç gelen bildirim kullanıcının hakkını yanlışlıkla kesmemelidir; ancak doğrulama başarısızlığı **süresiz Premium erişimine dönüşmemelidir**. Esas alınan, App Store Server API'nin döndürdüğü durumdur.
+- Kaynak: https://developer.apple.com/documentation/appstoreserverapi/status
+
 ### 2.3 Proje sahibi kararı gerektiren ayar (ürün kararı değil, yapılandırma)
-Grace Period süresi (3 / 16 / 28 gün) App Store Connect'te seçilecektir. Şartname süre belirtmez. Seçim, App Store Connect uygulama kaydı oluşturulduktan sonra (marka kesinleşince) yapılacaktır. **Şimdi bir işlem yapılmayacaktır.**
+Grace Period süresi (3 / 16 / 28 gün), yenileme türü ve sunucu ortamı App Store Connect'te seçilecektir; önce "Yalnızca Sandbox". Şartname süre belirtmez. Seçim, App Store Connect uygulama kaydı oluşturulduktan sonra (marka kesinleşince) yapılacaktır. **Şimdi bir işlem yapılmayacaktır.**
 
 ### 2.4 Hâlâ doğrulanmayanlar
 - App Store Server Notifications V2'nin bütün bildirim türleri ve alt türleri.
