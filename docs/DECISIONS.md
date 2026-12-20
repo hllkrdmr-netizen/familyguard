@@ -3670,3 +3670,13 @@ Yeni ürün özelliği veya araştırma turu başlatma.
 - Kanıt: ekran görüntüsü/kayıt, cihaz modeli, iOS sürümü, gözlemler. Gerçek cihaz kanıtı olmadan PASS yok.
 
 - **Proje sahibi onayı (20.12.2026):** Test prototipi onaylandı. `prototypes/` altında ayrı; Bundle ID `com.vdoxlab.covey.f012test` yalnızca test; gerçek konum, Supabase ve üretim kodu yok; App Store Connect kaydı yok; fiziksel cihaz kurulumu proje sahibiyle adım adım; kanıtlar ürün direktörüne sunulacak; F0-12 kanıt değerlendirilene kadar IN PROGRESS.
+
+
+---
+
+## F0-12 — PASS (ürün direktörü, 20.12.2026) [ÖZET KAYIT]
+
+- Ürün direktörü F0-12 kanıtlarını değerlendirdi ve **PASS** kararı verdi. Faz 0: **1/19 PASS**.
+- F0-12 teknik fizibilite kapsamında kapanmıştır. **Üretim kodlaması ve nihai tasarım onayı verilmemiştir.**
+- Üretime aktarılacak beş zorunlu bulgu kaydedildi: `docs/TASARIM-GEREKSINIMLERI.md` (TG-01…TG-05), `docs/QA/URETIM-TEST-GEREKSINIMLERI.md` (UT-01…UT-05).
+- Rapor düzeltmeleri: eski "proje sahibi onayı bekleniyor" ifadesi güncellendi; "Debug derleme performansı etkilemez" kesin ifadesi kaldırıldı; ölçüm sınırları korundu.

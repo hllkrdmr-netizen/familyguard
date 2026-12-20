@@ -8,7 +8,7 @@
 | Ürün kapsamı | KİLİTLİ (8 modül) |
 | Karar geçmişi | KABUL EDİLDİ (`docs/DECISIONS.md`) |
 | Faz 0 görev planı | ONAYLI (`docs/QA/faz0/FAZ0-GOREV-LISTESI.md`) |
-| Faz 0 ilerlemesi | 0/19 PASS |
+| Faz 0 ilerlemesi | **1/19 PASS** (F0-12) |
 | Görev 001 (ücretsiz hazırlık) | RAPOR KABUL EDİLDİ; doğrulama eki KABUL EDİLDİ; doğrulama eki 2 KOŞULLU KABUL EDİLDİ ve düzeltildi (`docs/QA/faz0/GOREV-001-DOGRULAMA-EKI-2.md`) |
 | Marka seçimi | **TAMAMLANDI — Covey ONAYLANDI** (ürün direktörü, 20.12.2026). İç kod adı FamilyGuard. Tasarım yönü: Soft Premium. Marka adı uygulamada merkezi yönetilecek. App Store ad uygunluğu kayıt sırasında doğrulanacak. |
 | Marka tescili | **YAPILMAYACAK** (proje sahibi kararı, 20.12.2026). Ücretsiz ön araştırma **ONAYLANDI** (ürün direktörü): isim kesinleşmeden önce TÜRKPATENT, EUIPO, USPTO, App Store, Google Play ve sosyal medya kullanıcı adları; benzer yazılış ve telaffuzlar dahil. Alan adı yalnızca bilgi amaçlı (Karar 10-D). |
@@ -50,5 +50,5 @@ Claude depoya yazar; ChatGPT yalnızca okur; ürün direktörü kararları proje
 | F0-09 | IN PROGRESS (araştırma) |
 | F0-10 | BLOCKED (Pro organizasyon erişimi yok) |
 | F0-11 | NOT STARTED |
-| F0-12 | IN PROGRESS — belge araştırması tamamlandı (`docs/QA/faz0/F0-12-MAPKIT-RAPORU.md`); Cihaz A testleri tamamlandı, kanıtlar `docs/QA/faz0/F0-12-KANIT/`; ürün direktörü değerlendirmesi bekleniyor |
+| F0-12 | **PASS** (ürün direktörü, 20.12.2026) — teknik fizibilite kapsamında kapandı; rapor `docs/QA/faz0/F0-12-MAPKIT-RAPORU.md`, kanıtlar `docs/QA/faz0/F0-12-KANIT/`; 5 zorunlu bulgu `docs/TASARIM-GEREKSINIMLERI.md` ve `docs/QA/URETIM-TEST-GEREKSINIMLERI.md` içinde |
 | F0-13 … F0-19 | NOT STARTED |

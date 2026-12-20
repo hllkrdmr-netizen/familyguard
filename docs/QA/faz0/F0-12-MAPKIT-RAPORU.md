@@ -1,7 +1,7 @@
 # F0-12 · MapKit Servis Sınırları — Belge Araştırması Raporu
 
 **Tarih:** 20.12.2026
-**Durum:** IN PROGRESS. Belge araştırması tamamlandı; Cihaz A test kanıtları toplandı (20.12.2026, `docs/QA/faz0/F0-12-KANIT/`); ürün direktörü değerlendirmesi bekleniyor. **PASS değil.**
+**Durum:** **PASS** (ürün direktörü, 20.12.2026). Belge araştırması ve Cihaz A testleri tamamlandı; kanıtlar `docs/QA/faz0/F0-12-KANIT/`. F0-12 teknik fizibilite kapsamında kapanmıştır. Üretim kodlaması ve nihai tasarım onayı verilmemiştir.
 **Kapsam:** Görev listesindeki F0-12: V1'de kullanılan MapKit özelliklerinin sınırları ve V1.1 için rota/ETA erişimi.
 **Yöntem:** Yalnızca Apple'ın resmî belgeleri ve Apple Developer Forums'taki Apple DTS mühendis yanıtları. Hesap açılmadı, ödeme yapılmadı, kod yazılmadı.
 
@@ -86,7 +86,7 @@
 2. Apple Maps logosu ve yasal bağlantının harita panelleriyle çakışmadığının kontrolü.
 3. Kanıt: kısa ekran kaydı/ekran görüntüleri ve gözlem notu.
 
-Ürün direktörü test prototipini onayladı (20.12.2026); proje sahibi onayı bekleniyor. F0-12 şu an **IN PROGRESS** kalır.
+Test prototipi ürün direktörü ve proje sahibi tarafından onaylandı (20.12.2026). Cihaz A testleri tamamlandı (Bölüm 7); ürün direktörü PASS kararı verdi (20.12.2026).
 
 ### 6.1 Onaylı test kapsamı (ürün direktörü, 20.12.2026)
 Kurallar: yalnızca yapay koordinatlar; gerçek konum izni istenmez; Supabase bağlantısı yok; üretim koduna ve nihai tasarıma dokunulmaz; ücretli servis veya yeni hesap yok.
@@ -112,7 +112,8 @@ Cihaz: iPhone 17 Pro Max (iPhone18,2), iOS 27.0.1. Prototip: `prototypes/F012Map
 | 5 | 10 işaret + 20 bölge performansı | Önbellekli koşulda yüklü 120 fps / 4 takılma / 24 ms; yüksüz 119 fps / 7 / 32 ms → ölçülebilir fark yok. İlk (önbelleksiz) çalıştırmada 107 ms'lik tek uzun kare karo indirmesiyle ilişkili görünüyor |
 | 6 | Kesinti → toparlanma | Uçak modunda yükleme hataları ve eksik çizim; bağlantı gelince ~0,6 sn içinde kendiliğinden tam çizim |
 
-### Üretime aktarılacak bulgular
+### Üretime aktarılacak zorunlu bulgular
+Kayıt yerleri: `docs/TASARIM-GEREKSINIMLERI.md` (TG-01…TG-05) ve `docs/QA/URETIM-TEST-GEREKSINIMLERI.md` (UT-01…UT-05).
 1. **Logo/yasal alanı:** Haritanın üstüne panel konan her ekranda MKMapView `layoutMargins` panel yüksekliğine göre ayarlanmalı (zorunlu).
 2. **İşaretler yasal bağlantıyı kapatabiliyor:** Aile üyesi işaretleri "Yasal" yazısının üstüne binebiliyor. Kamera kenar boşluğu / işaret yerleşimi tasarımda ele alınmalı (App Review riski).
 3. **Zayıf ağ algılanamıyor:** NWPathMonitor yavaş ağda da "Bağlı" der. "Zayıf bağlantı" bilgisi veri gecikmesi/tazelikten çıkarılmalı (F0-15 ile ilişkili).
@@ -120,4 +121,4 @@ Cihaz: iPhone 17 Pro Max (iPhone18,2), iOS 27.0.1. Prototip: `prototypes/F012Map
 5. Harita karoları yüklenmese de (çevrimdışı) uygulama çökmedi, işaretler ve panel çalıştı; konum verisinin harita karolarından bağımsız gösterilmesi korunmalı.
 
 ### Sınırlar
-Tek cihaz; iOS 17 veya eski donanımda tekrarlanmadı (ikinci iPhone: iPhone Duo — modeli/iOS sürümü henüz kayıtlı değil). Soğuk açılış tek ölçüm. Debug derleme.
+Tek cihaz; iOS 17 veya eski donanımda tekrarlanmadı (ikinci iPhone: iPhone Duo — modeli/iOS sürümü henüz kayıtlı değil). Soğuk açılış tek ölçüm ve önbellekli karolarla. Ölçümler Debug derlemeyle alındı; Release derlemenin sonuçları değiştirip değiştirmeyeceği ölçülmedi.

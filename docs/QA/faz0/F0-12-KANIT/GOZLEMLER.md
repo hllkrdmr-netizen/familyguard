@@ -1,6 +1,8 @@
 # F0-12 Kanıt Gözlemleri
 
-Cihaz: iPhone18,2 (iPhone 17 Pro Max) · iOS 27.0.1 · Wi-Fi · Debug derleme (-Onone; MapKit sistem çerçevesi olduğu için harita performansını etkilemez)
+**Sonuç: PASS** (ürün direktörü, 20.12.2026).
+
+Cihaz: iPhone18,2 (iPhone 17 Pro Max) · iOS 27.0.1 · Wi-Fi · Debug derleme (-Onone). Release derlemeyle karşılaştırma yapılmadı.
 Tüm koordinatlar yapay; konum izni istenmedi.
 
 | # | Dosya | Kontrol | Sonuç |
@@ -53,4 +55,4 @@ Dosyalar: 09a-cevrimdisi.png, 09b-baglanti-geri-geldi.png, 09-gunluk-cevrimdisi-
 | 5 | 10 işaret + 20 bölge | Önbellekli koşulda yüksüzle fark yok (120 vs 119 fps) |
 | 6 | Kesinti → toparlanma | Kendiliğinden, ~0,6 sn |
 
-Sınırlar: tek cihaz (iPhone 17 Pro Max, iOS 27.0.1); iOS 17 / eski cihazda tekrarlanmadı; soğuk açılış tek ölçüm ve önbellekli; Debug derleme.
+Sınırlar: tek cihaz (iPhone 17 Pro Max, iOS 27.0.1); iOS 17 / eski cihazda tekrarlanmadı; soğuk açılış tek ölçüm ve önbellekli; Debug derleme (Release ile karşılaştırılmadı).

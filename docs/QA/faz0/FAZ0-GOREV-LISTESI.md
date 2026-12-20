@@ -1,7 +1,7 @@
 # FAMILYGUARD — FAZ 0 TEKNİK FİZİBİLİTE GÖREV LİSTESİ
 
 **Dayanak:** V1.1 — Revizyon 4 / Onaylı Ürün Baz Çizgisi, Bölüm 16 (T-1 … T-19) ve Nihai Şartname Denetimi E bölümü
-**Durum:** Plan. Hiçbir görev başlatılmamıştır. Üretim kodlaması ve canlı altyapı kurulumu yapılmayacaktır.
+**Durum:** Yürütülüyor. Güncel görev durumu `docs/STATUS.md` içindedir (20.12.2026: 1/19 PASS). Üretim kodlaması ve canlı altyapı kurulumu yapılmayacaktır.
 **Not:** Denetim metni 17 belirsizlikten söz eder. Revizyon 4 netleştirmeleri iki yeni belirsizlik ekledi: T-18 (kapalı uygulamada APNs yerelleştirmesi) ve T-19 (SOS yüksek hassasiyet süresi ve geçici olay konumu sınırları). Bu liste 19 görevin tamamını kapsar.
 
 ## Genel kurallar
@@ -15,7 +15,7 @@
 
 ## Ortak kaynaklar
 - **Cihaz A:** Proje sahibinin iPhone 17 Pro Max'i (mevcut).
-- **Cihaz B:** Daha eski nesil ikinci iPhone (mevcut değil; temin edilmesi gerekir). iOS 17 desteği olan bir model önerilir.
+- **Cihaz B:** Daha eski nesil ikinci iPhone. Proje sahibi 20.12.2026'da ikinci telefon olarak iPhone Duo'yu bildirdi; model ve iOS sürümü henüz kayıtlı değil. iOS 17 desteği olan bir model önerilir.
 - **Hesaplar:** Apple Developer (mevcut), App Store Connect Sandbox test kullanıcıları (ücretsiz), Supabase test projesi (onay gerekli).
 - **Araçlar:** Xcode, Instruments (Energy Log, Location), Ayarlar > Pil ekranı.
 
@@ -142,7 +142,7 @@
 - **Hukuki bağımlılık:** Yok.
 - **Bütçe:** Test projesi kullanımı.
 
-### F0-12 · MapKit servis sınırları (T-12)
+### F0-12 · MapKit servis sınırları (T-12) — **PASS (20.12.2026)**
 - **Amaç:** V1'de kullanılan MapKit özelliklerinin sınırlarını ve V1.1 için rota/ETA erişimini belgelemek.
 - **Varsayım:** V1 harita gösterimi ek maliyet ve kota sorunu yaratmaz.
 - **Test yöntemi:** Apple belgelerinin incelenmesi + prototipte harita yükleme davranışı.
