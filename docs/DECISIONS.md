@@ -3627,3 +3627,24 @@ Yeni ürün özelliği veya araştırma turu başlatma.
 - Ürün direktörü kararı: Claude'un ücretsiz ön araştırma önerisi onaylandı. İsim kesinleşmeden önce TÜRKPATENT, EUIPO, USPTO, App Store ve Google Play isim benzerlikleri ile sosyal medya kullanıcı adı uygunluğu kontrol edilecek; birebir isimlerin yanında benzer yazılış ve telaffuzlar da aranacak. Ön araştırma hukuki güvence sağlamaz, isim değiştirme riskini azaltır.
 - Alan adı kontrolü: Karar 10-D/10-E gereği uygulamaya özel alan adı alınmayacak ve dolu alan adı tek başına eleme nedeni değildir; alan adı kontrolü yalnızca bilgi amaçlıdır (Claude notu).
 - FamilyGuard proje adı olarak kalır; Faz 0 etkilenmez; nihai marka seçimi proje sahibinindir.
+
+
+---
+
+## MARKA KARARI — COVEY ONAYLANDI (20.12.2026) [ÖZET KAYIT]
+
+| Konu | Karar |
+|---|---|
+| Uygulama adı (genel / App Store) | **Covey** |
+| İç proje kod adı | FamilyGuard (mağazada kullanılmaz; App Store'da "FamilyGuard by Trisha AI" mevcut) |
+| Marka tescili | Yapılmayacak |
+| Yeni isim araştırması | Kapatıldı |
+| Görsel tasarım yönü | Soft Premium |
+| Marka riskleri | Proje sahibi tarafından kabul edildi (ABD'de COVEY başvuruları; TR/AB araştırılmadı) |
+| App Store isim uygunluğu | Kayıt sırasında doğrulanacak |
+| Faz 0 | 0/19 PASS |
+
+- Ürün direktörü notu: ABD'deki benzer kayıtlar ve araştırılmayan TR/AB pazarları nedeniyle gerektiğinde isim değişikliğine hazırlıklı olunmalı.
+- **Teknik zorunluluk:** Marka adı uygulama içinde merkezi olarak yönetilecek (tek kaynak: görünen ad, String Catalog anahtarları, bildirim metinleri, mağaza metinleri). Olası bir isim değişikliği projenin yeniden düzenlenmesini gerektirmemeli.
+- Claude notu: App Store'da adın uygunluğu ancak App Store Connect'te uygulama kaydı oluşturulurken görülür. Görev 001 sınırları gereği App Store Connect kaydı proje sahibi onayı olmadan açılmaz; bu doğrulama o onaya bağlıdır.
+- Ayrıntılar: `docs/MARKA-ON-ARASTIRMA-COVEY.md`.

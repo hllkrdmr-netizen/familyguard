@@ -10,7 +10,7 @@
 | Faz 0 görev planı | ONAYLI (`docs/QA/faz0/FAZ0-GOREV-LISTESI.md`) |
 | Faz 0 ilerlemesi | 0/19 PASS |
 | Görev 001 (ücretsiz hazırlık) | RAPOR KABUL EDİLDİ; doğrulama eki KABUL EDİLDİ; doğrulama eki 2 KOŞULLU KABUL EDİLDİ ve düzeltildi (`docs/QA/faz0/GOREV-001-DOGRULAMA-EKI-2.md`) |
-| Marka seçimi | BEKLİYOR — proje sahibi riskleri görüp "Covey" ile devam kararı verdi (20.12.2026); ön araştırma docs/MARKA-ON-ARASTIRMA-COVEY.md; TÜRKPATENT/TMview atlandı; ürün direktörü onayı bekleniyor. Önceki: Wingfold koşullu birinci, Eavely yedek. İç kod adı FamilyGuard |
+| Marka seçimi | **TAMAMLANDI — Covey ONAYLANDI** (ürün direktörü, 20.12.2026). İç kod adı FamilyGuard. Tasarım yönü: Soft Premium. Marka adı uygulamada merkezi yönetilecek. App Store ad uygunluğu kayıt sırasında doğrulanacak. |
 | Marka tescili | **YAPILMAYACAK** (proje sahibi kararı, 20.12.2026). Ücretsiz ön araştırma **ONAYLANDI** (ürün direktörü): isim kesinleşmeden önce TÜRKPATENT, EUIPO, USPTO, App Store, Google Play ve sosyal medya kullanıcı adları; benzer yazılış ve telaffuzlar dahil. Alan adı yalnızca bilgi amaçlı (Karar 10-D). |
 | Hukuki uygunluk | BEKLİYOR |
 | Faz D tasarım | DEVAM EDİYOR — proje sahibi ve ürün direktörü ebeveyn ana ekranı için 3 konsept hazırlıyor |
