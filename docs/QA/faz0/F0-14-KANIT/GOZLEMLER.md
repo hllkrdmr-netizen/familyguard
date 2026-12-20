@@ -20,3 +20,12 @@ Dosya: 03-kosul1-normal-iki-el.txt
 
 Gözlem: Tepki süreleri iki yöntemde benzer (~0,7–0,8 sn); fark, yöntemin kendi bekleme süresinden geliyor (2 sn basılı tutma vs 3 sn geri sayım). Bu ayarlarla basılı tutma yardımı ortalama ~0,9 sn daha erken tetikliyor.
 Prototip düzeltmesi: görevden önce başlayan denemeler artık otomatik "geçersiz" işaretleniyor ve ortalamalara girmiyor.
+
+## Koşul 2 — Tek el, başparmak (otomatik seri)
+Dosya: 04-kosul2-tek-el.txt
+| Yöntem | Geçerli görev | Tepki ort | Toplam ort (min–maks) | İptal |
+|---|---|---|---|---|
+| Basılı tutma (2 sn) | 5 | 0,63 sn | **2,64 sn** (2,50–2,91) | 0 (seri dışı 1 kısa dokunuş: 0,03 sn → doğru şekilde iptal, tetiklenmedi) |
+| Dokun + iptal (3 sn) | 5 | 0,86 sn | **3,86 sn** (3,59–4,23) | 0 |
+
+Gözlem: Tek elde basılı tutma yine ~1,2 sn daha erken tetikledi. Basılı tutma düğmesine çok kısa (0,03 sn) yanlışlıkla dokunuş tetikleme üretmedi — yanlışlıkla tetiklenmeye karşı koruma sağlıyor. Not: seri düğmesi ekranın üstünde; tek elle ulaşmak bu test için diğer elle yapıldı (yalnızca SOS düğmesi tek elle kullanıldı).
