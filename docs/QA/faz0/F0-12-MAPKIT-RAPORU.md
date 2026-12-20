@@ -1,7 +1,7 @@
 # F0-12 · MapKit Servis Sınırları — Belge Araştırması Raporu
 
 **Tarih:** 20.12.2026
-**Durum:** IN PROGRESS. Belge araştırması tamamlandı; prototipte harita yükleme davranışı (Cihaz A) bekliyor. **PASS değil.**
+**Durum:** IN PROGRESS. Belge araştırması tamamlandı; Cihaz A test kanıtları toplandı (20.12.2026, `docs/QA/faz0/F0-12-KANIT/`); ürün direktörü değerlendirmesi bekleniyor. **PASS değil.**
 **Kapsam:** Görev listesindeki F0-12: V1'de kullanılan MapKit özelliklerinin sınırları ve V1.1 için rota/ETA erişimi.
 **Yöntem:** Yalnızca Apple'ın resmî belgeleri ve Apple Developer Forums'taki Apple DTS mühendis yanıtları. Hesap açılmadı, ödeme yapılmadı, kod yazılmadı.
 
@@ -98,3 +98,26 @@ Kontroller:
 5. **Ek:** 10 aile üyesi işareti + 20 güvenli bölge birlikte gösterilirken performans
 6. **Ek:** İnternet kesilip geri geldiğinde haritanın kendiliğinden toparlanması
 Kanıt: ekran görüntüleri veya kısa ekran kaydı, cihaz modeli, iOS sürümü, gözlem sonuçları. Gerçek cihaz kanıtı incelenmeden PASS verilmez.
+
+
+## 7. Cihaz testi sonuçları (20.12.2026)
+Cihaz: iPhone 17 Pro Max (iPhone18,2), iOS 27.0.1. Prototip: `prototypes/F012MapTest/`. Ayrıntı ve tüm kanıtlar: `docs/QA/faz0/F0-12-KANIT/GOZLEMLER.md`.
+
+| # | Kontrol | Sonuç |
+|---|---|---|
+| 1 | Soğuk açılış | Çizim başladı 0,25 sn, tamamen çizildi 0,33 sn (önbellekli karolar, tek ölçüm) |
+| 2 | Yakınlaştırma/kaydırma | Otomatik stres testinde ort. 118–120 fps |
+| 3 | Zayıf ağ (Ağ Bağlantısı Düzeltici) | 3G: ilk görüntü ~1 sn, tamamı ~11 sn. Very Bad Network: ilk parça ~6,7 sn, tamamı ~19 sn. Hata yok |
+| 4 | Apple Maps logosu / yasal bağlantı | layoutMargins ayarıyla panelin üstünde görünür; ayarsızken tamamen panelin arkasında |
+| 5 | 10 işaret + 20 bölge performansı | Önbellekli koşulda yüklü 120 fps / 4 takılma / 24 ms; yüksüz 119 fps / 7 / 32 ms → ölçülebilir fark yok. İlk (önbelleksiz) çalıştırmada 107 ms'lik tek uzun kare karo indirmesiyle ilişkili görünüyor |
+| 6 | Kesinti → toparlanma | Uçak modunda yükleme hataları ve eksik çizim; bağlantı gelince ~0,6 sn içinde kendiliğinden tam çizim |
+
+### Üretime aktarılacak bulgular
+1. **Logo/yasal alanı:** Haritanın üstüne panel konan her ekranda MKMapView `layoutMargins` panel yüksekliğine göre ayarlanmalı (zorunlu).
+2. **İşaretler yasal bağlantıyı kapatabiliyor:** Aile üyesi işaretleri "Yasal" yazısının üstüne binebiliyor. Kamera kenar boşluğu / işaret yerleşimi tasarımda ele alınmalı (App Review riski).
+3. **Zayıf ağ algılanamıyor:** NWPathMonitor yavaş ağda da "Bağlı" der. "Zayıf bağlantı" bilgisi veri gecikmesi/tazelikten çıkarılmalı (F0-15 ile ilişkili).
+4. **Üst panel:** Üstte panel olan tasarımlarda haritanın üst kenar boşluğu da ayarlanmalı (işaret yarım kalıyor).
+5. Harita karoları yüklenmese de (çevrimdışı) uygulama çökmedi, işaretler ve panel çalıştı; konum verisinin harita karolarından bağımsız gösterilmesi korunmalı.
+
+### Sınırlar
+Tek cihaz; iOS 17 veya eski donanımda tekrarlanmadı (ikinci iPhone: iPhone Duo — modeli/iOS sürümü henüz kayıtlı değil). Soğuk açılış tek ölçüm. Debug derleme.

@@ -35,3 +35,22 @@ Dosyalar: 08-zayif-ag-3g.png, 08-gunluk-3g.txt
 - Yeni bölgeye (kuzey, İstanbul Havalimanı çevresi) kaydırıldı. Günlük satır 256–269: yükleme 1218,07 sn'de başladı; ilk parçalar ~1,0–1,3 sn aralıklarla geldi (1219,07 / 1221,07 / 1222,58); son parça 1229,27 sn'de (toplam ~11 sn). Hata yok; harita tamamen yüklendi.
 - Yorum: 3G'de harita parça parça ve kullanılabilir hızda doluyor; ilk görüntü ~1 sn'de. Very Bad Network'te (07) ilk parça ~6,7 sn, toplam ~19 sn.
 - Ağ göstergesi yine "Bağlı (Wi-Fi)" — 07'deki bulguyu doğruluyor.
+
+## 09 — İnternet kesilip geri gelince toparlanma (uçak modu)
+Dosyalar: 09a-cevrimdisi.png, 09b-baglanti-geri-geldi.png, 09-gunluk-cevrimdisi-toparlanma.txt (satır 270–281)
+- 1466,61 sn: "AĞ: KESİLDİ" (gösterge "BAĞLANTI YOK").
+- 1468,48–1469,99 sn: 3 kez "HARİTA YÜKLENEMEDİ: İnternet bağlantısı çevrimdışı gözüküyor."; 1468,94 sn "Çizim: EKSİK". Ekran: gri ızgara, uygulama çökmedi, kare hızı 120 fps, panel ve logo görünür (09a).
+- 1488,23 sn: "AĞ: bağlı (Wi-Fi)" → 1488,29 yükleme başladı → 1488,79 yüklendi → 1488,83 "Çizim: tamamlandı (tam)".
+- **Sonuç:** Bağlantı geri geldikten **~0,6 sn sonra harita kullanıcı müdahalesi olmadan kendiliğinden toparlandı.** Not: 09b'de görünen bölge açık deniz (Karadeniz); kanıt değeri günlükte.
+
+## Özet — §6.1 kontrolleri
+| # | Kontrol | Sonuç |
+|---|---|---|
+| 1 | Soğuk açılış | 0,25 sn çizim başladı / 0,33 sn tam (önbellekli, tek ölçüm) |
+| 2 | Yakınlaştırma/kaydırma | Stres testinde ort. 118–120 fps |
+| 3 | Zayıf ağ | 3G: ilk görüntü ~1 sn, tam ~11 sn · Very Bad Network: ilk ~6,7 sn, tam ~19 sn; hata yok |
+| 4 | Logo/yasal bağlantı | layoutMargins ile görünür; ayarsız panel arkasında kalıyor; işaretler "Yasal"ın üstüne binebiliyor (bulgu) |
+| 5 | 10 işaret + 20 bölge | Önbellekli koşulda yüksüzle fark yok (120 vs 119 fps) |
+| 6 | Kesinti → toparlanma | Kendiliğinden, ~0,6 sn |
+
+Sınırlar: tek cihaz (iPhone 17 Pro Max, iOS 27.0.1); iOS 17 / eski cihazda tekrarlanmadı; soğuk açılış tek ölçüm ve önbellekli; Debug derleme.
