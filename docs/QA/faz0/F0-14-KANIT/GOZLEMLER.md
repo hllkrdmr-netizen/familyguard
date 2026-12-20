@@ -10,3 +10,13 @@ Ayarlar: basılı tutma 2,0 sn · iptal penceresi 3 sn. Hiçbir yere SOS gönder
 | 02 | 02-normal-ikinci-tur.txt | Normal, iki el (2. tur) | Görev düğmesi yine yalnızca ilk denemede kullanıldı (görev n=2: 3,07 / 5,38 sn). Toplam güvenilirlik: Basılı tutma 11/11, Dokun+iptal 10/10 tetikleme; yanlışlıkla iptal 0. |
 
 **Yöntem düzeltmesi (Claude):** Her denemeden önce ayrı bir Görev düğmesine basmayı gerektiren akış doğal değil; iki turda da atlandı. Protokol hatası proje sahibinin değil test tasarımının. Prototipe otomatik "5 görevlik seri" eklendi (rastgele 1,5–3,5 sn aralıklı görev, tepki ve toplam süre ayrı). Görev ölçümleri bundan sonraki turlardan alınacak.
+
+## Koşul 1 — Normal, iki el (otomatik seri)
+Dosya: 03-kosul1-normal-iki-el.txt
+| Yöntem | Geçerli görev | Tepki ort | Toplam ort (min–maks) | İptal | Not |
+|---|---|---|---|---|---|
+| Basılı tutma (2 sn) | 5 | 0,81 sn | **2,81 sn** (2,53–3,24) | 0 | |
+| Dokun + iptal (3 sn) | 4 | 0,74 sn | **3,74 sn** (3,62–3,97) | 0 | 5. deneme geçersiz: düğmeye görevden 0,30 sn önce basıldı (öngörü); uygulamanın 2,70 sn'lik kaydı ortalamadan çıkarıldı |
+
+Gözlem: Tepki süreleri iki yöntemde benzer (~0,7–0,8 sn); fark, yöntemin kendi bekleme süresinden geliyor (2 sn basılı tutma vs 3 sn geri sayım). Bu ayarlarla basılı tutma yardımı ortalama ~0,9 sn daha erken tetikliyor.
+Prototip düzeltmesi: görevden önce başlayan denemeler artık otomatik "geçersiz" işaretleniyor ve ortalamalara girmiyor.

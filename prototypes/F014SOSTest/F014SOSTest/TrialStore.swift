@@ -16,6 +16,8 @@ struct TriggerResult: Identifiable {
     let method: TriggerMethod
     let reaction: Double?
     let seconds: Double
+    /// Düğmeye görevden ÖNCE basıldıysa (öngörü) deneme geçersizdir; ortalamalara girmez.
+    var valid: Bool { reaction != nil }
     let conditions: String
 }
 
@@ -137,6 +139,7 @@ final class TrialStore: ObservableObject {
             let seconds = Date().timeIntervalSince(promptDate)
             results.append(TriggerResult(method: method, reaction: currentReaction, seconds: seconds, conditions: conditionsText))
             text += String(format: " · görevden tetiklemeye %.2f sn", seconds)
+            if currentReaction == nil { text += " · GEÇERSİZ: görevden önce basıldı" }
             self.promptDate = nil
             currentReaction = nil
             if let remaining = seriesRemaining {
@@ -198,7 +201,8 @@ final class TrialStore: ObservableObject {
     func summaryLines() -> [String] {
         TriggerMethod.allCases.map { method in
             let c = counter(method)
-            let methodResults = results.filter { $0.method == method }
+            let methodResults = results.filter { $0.method == method && $0.valid }
+            let invalidCount = results.filter { $0.method == method && !$0.valid }.count
             let times = methodResults.map(\.seconds)
             let reactions = methodResults.compactMap(\.reaction)
             var line = "\(method.rawValue): başlama \(c.starts) · iptal \(c.cancels) · tetikleme \(c.triggers)"
@@ -210,6 +214,9 @@ final class TrialStore: ObservableObject {
             if !reactions.isEmpty {
                 let average = reactions.reduce(0, +) / Double(reactions.count)
                 line += String(format: " · tepki ort %.2f sn", average)
+            }
+            if invalidCount > 0 {
+                line += " · geçersiz (görevden önce basıldı) \(invalidCount)"
             }
             line += " · cep: başlama \(c.pocketStarts), tetikleme \(c.pocketTriggers)"
             return line
