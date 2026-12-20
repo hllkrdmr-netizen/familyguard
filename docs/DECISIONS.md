@@ -3617,3 +3617,13 @@ Yeni ürün özelliği veya araştırma turu başlatma.
 - Premium erişimi App Store Server API durumlarına göre: 1 Active açık, 2 Expired kapalı, 3 Billing Retry tek başına hak sağlamaz, 4 Billing Grace Period açık, 5 Revoked kapalı. Eksik bildirim hakkı yanlışlıkla kesmemeli; doğrulama başarısızlığı süresiz Premium'a dönüşmemeli. Periyodik mutabakat zorunlu.
 - Server Notifications V2: F0-13 beklenecek.
 - Faz 0: 0/19 PASS korunur; iOS 17 desteği sürer; Grace Period süresi henüz seçilmez; gerçek cihaz ve Sandbox kanıtı olmadan hiçbir test PASS sayılmaz.
+
+
+---
+
+## MARKA TESCİLİ VE ÜCRETSİZ ÖN ARAŞTIRMA (20.12.2026) [ÖZET KAYIT]
+
+- Proje sahibi kararı: Marka tescili yapılmayacak.
+- Ürün direktörü kararı: Claude'un ücretsiz ön araştırma önerisi onaylandı. İsim kesinleşmeden önce TÜRKPATENT, EUIPO, USPTO, App Store ve Google Play isim benzerlikleri ile sosyal medya kullanıcı adı uygunluğu kontrol edilecek; birebir isimlerin yanında benzer yazılış ve telaffuzlar da aranacak. Ön araştırma hukuki güvence sağlamaz, isim değiştirme riskini azaltır.
+- Alan adı kontrolü: Karar 10-D/10-E gereği uygulamaya özel alan adı alınmayacak ve dolu alan adı tek başına eleme nedeni değildir; alan adı kontrolü yalnızca bilgi amaçlıdır (Claude notu).
+- FamilyGuard proje adı olarak kalır; Faz 0 etkilenmez; nihai marka seçimi proje sahibinindir.
