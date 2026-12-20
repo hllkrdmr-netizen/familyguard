@@ -1,6 +1,6 @@
 # FAMILYGUARD — DURUM
 
-**Son güncelleme:** 25 Kasım 2026
+**Son güncelleme:** 20 Aralık 2026
 
 | Konu | Durum |
 |---|---|
@@ -27,9 +27,9 @@
 | Zorla kapatma sonrası konum olaylarıyla yeniden başlatma (garanti edilmez) | F0-01, F0-07 |
 | Yeniden başlatma → ilk kilit açılışı → bölge izlemenin yeniden etkinleşmesi; doğrulanamazsa metin: "Güvenli bölge bildirimlerinin güncel durumu bilinmiyor." | F0-04, F0-07 |
 | App Attest: geçici geliştirme App ID (proje sahibi onayı gerekli), desteklenmeyen cihaz alternatifi, anahtar geçersizliği | F0-05 |
-| CLServiceSession iOS 17 uyumu; CLLocationManager tabanlı alternatif | F0-01 |
+| CLServiceSession **iOS 18+ (iOS 17'de yok — doğrulandı)**; iOS 17 yolu CLLocationManager + CLMonitor + CLBackgroundActivitySession; iOS 18+ bölge güvenilirliği forum riski | F0-01, F0-07, F0-08, F0-15 |
 | APNs loc-key + String Catalog; açık/arka plan/kapalı; uygulama dili ≠ cihaz dili; TR/EN/RTL | F0-18 |
-| StoreKit 2 ayrıntıları (henüz doğrulanmadı) | F0-13 |
+| StoreKit 2: Grace Period kuralları doğrulandı (3/16/28 gün, 60 gün billing retry); bildirimlerde grace tarihi boş gelebilir → mutabakat zorunlu; Server Notifications V2 ayrıntıları | F0-13 |
 | HetrixTools: ticari kullanım koşulları ve ücretsiz hesap aktiflik şartı; hesap açma proje sahibi onayına bağlı | F0-09 |
 
 ## Çalışma düzeni
