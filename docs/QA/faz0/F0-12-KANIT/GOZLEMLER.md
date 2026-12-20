@@ -29,3 +29,9 @@ Dosyalar: 07-zayif-ag-very-bad-network.png, 07-gunluk-very-bad-network.txt
 - Proje sahibi gözlemi: harita uzun süre yüklenmiyor gibi görünüyor.
 - **Bulgu:** Ağ durumu göstergesi tüm süre boyunca "Bağlı (Wi-Fi)" dedi. NWPathMonitor yalnızca bağlantının var/yok olduğunu söyler, yavaşlığı algılamaz. Gerçek uygulamada "zayıf bağlantı" bilgisi yol durumundan değil, veri gecikmesinden/tazelikten çıkarılmalı (SPEC tazelik eşikleri, F0-15 ile ilişkili).
 - Üretim etkisi: harita karoları yüklenmese bile aile üyelerinin konum işaretleri ve bilgi paneli gösterilmeye devam etmeli (işaretler ağdan bağımsız çizilir; 07'de işaretler bölgede olmadığı için görünmüyor).
+
+## 08 — Zayıf ağ: "3G" profili
+Dosyalar: 08-zayif-ag-3g.png, 08-gunluk-3g.txt
+- Yeni bölgeye (kuzey, İstanbul Havalimanı çevresi) kaydırıldı. Günlük satır 256–269: yükleme 1218,07 sn'de başladı; ilk parçalar ~1,0–1,3 sn aralıklarla geldi (1219,07 / 1221,07 / 1222,58); son parça 1229,27 sn'de (toplam ~11 sn). Hata yok; harita tamamen yüklendi.
+- Yorum: 3G'de harita parça parça ve kullanılabilir hızda doluyor; ilk görüntü ~1 sn'de. Very Bad Network'te (07) ilk parça ~6,7 sn, toplam ~19 sn.
+- Ağ göstergesi yine "Bağlı (Wi-Fi)" — 07'deki bulguyu doğruluyor.
