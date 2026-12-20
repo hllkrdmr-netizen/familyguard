@@ -29,3 +29,21 @@ Kaynaklar:
 - https://trademarks.justia.com/991/24/wingfold-99124965.html
 - https://www.trademarkelite.com/australia/trademark/trademark-detail/2054254/WINGFOLD
 - https://www.oakleysi.com/en-us/product/W0OX5118
+
+---
+
+## Ek: Proje sahibinin 10 aday listesi — hızlı kontrol (20.12.2026)
+| Aday | Sonuç | Durum |
+|---|---|---|
+| Yumo | Birden çok uygulama (para yönetimi, tarif, yemek, sanal evcil hayvan) | Elendi |
+| **Korumi** | Birebir uygulama, şirket veya web kullanımı bulunamadı. Yakın: Koru (CBT uygulaması), KUMI Guard (çocuk konum uygulaması, farklı ad) | **Öne çıkan aday** |
+| Evimo | Birebir bulunamadı; tek harf farklı "evemo" araç paylaşım uygulaması (konum verisi işliyor) | Yedek (orta risk) |
+| Milu | Aynı adlı bebek bakım uygulaması (aile kategorisi) ve çalışma uygulaması | Elendi |
+| Yuva | Genel Türkçe sözcük; Google Play'de "YUVA" geliştirici hesabı ve benzer adlı uygulamalar; sahiplenmesi zor | Zayıf |
+| Lovin | Aynı adlı çift ilişkisi uygulaması ve yapay zekâ arkadaş uygulaması | Elendi |
+| Somi | Aynı adlı hikâye uygulaması, GDPR uygulaması, Web3 mesajlaşma | Elendi |
+| Bondo | Arama yapılmadı; 3M'in bilinen kaporta macunu markası | Elendi (bilinen marka) |
+| Koza | "KOZA family" restoran uygulaması, Koza Tekstil, Koza Group | Elendi |
+| Lumio | SMART Technologies'in tescilli (®) eğitim platformu | Elendi |
+
+Korumi için henüz yapılmayanlar: resmî marka veritabanları (TÜRKPATENT, EUIPO/TMview, USPTO), sosyal medya kullanıcı adları, benzer yazılışlar.
