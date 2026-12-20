@@ -17,3 +17,8 @@ Tüm koordinatlar yapay; konum izni istenmedi.
 ## Tasarım notları
 - Üst ölçüm çubuğu 3 numaralı işaretin yarısını kapatıyor. Gerçek tasarımda üst panel varsa haritanın üst kenar boşluğu (layoutMargins / görünür bölge) da ayarlanmalı.
 - **Bulgu:** Haritadaki işaretler Apple "Yasal" bağlantısının üstüne binebiliyor (03 ve 05'te 8 numaralı işaret "Yasal" yazısını kapatıyor). layoutMargins logoyu panelin üstünde tutuyor, ama işaretleri engellemiyor. Gerçek tasarımda logo/yasal alanı çevresinde işaret yerleşimi veya kamera kenar boşluğu düşünülmeli; App Review riski açısından ürün direktörüne bildirilecek.
+
+## Zayıf ağ testi — engel (20.12.2026)
+- iOS 27.0.1 Geliştirici menüsünde Network Link Conditioner bulunamadı.
+- Xcode 27.2'de "Devices and Simulators" penceresi yok; yerine "Device Hub" uygulaması geldi. Device Conditions (ağ koşulu) seçeneği proje sahibi tarafından bulunamadı.
+- Kontrollü zayıf ağ testi şimdilik yapılamadı. Önce bağlantı kesilip gelme testi (uçak modu) yapılıyor; zayıf ağ için alternatif yöntem ürün direktörüne sunulacak.
