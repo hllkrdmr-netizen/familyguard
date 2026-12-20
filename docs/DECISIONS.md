@@ -3648,3 +3648,23 @@ Yeni ürün özelliği veya araştırma turu başlatma.
 - **Teknik zorunluluk:** Marka adı uygulama içinde merkezi olarak yönetilecek (tek kaynak: görünen ad, String Catalog anahtarları, bildirim metinleri, mağaza metinleri). Olası bir isim değişikliği projenin yeniden düzenlenmesini gerektirmemeli.
 - Claude notu: App Store'da adın uygunluğu ancak App Store Connect'te uygulama kaydı oluşturulurken görülür. Görev 001 sınırları gereği App Store Connect kaydı proje sahibi onayı olmadan açılmaz; bu doğrulama o onaya bağlıdır.
 - Ayrıntılar: `docs/MARKA-ON-ARASTIRMA-COVEY.md`.
+
+
+---
+
+## F0-12 — ÜRÜN DİREKTÖRÜ KARARI (20.12.2026) [ÖZET KAYIT]
+
+| Konu | Karar |
+|---|---|
+| V1 native MapKit | Onaylandı |
+| Ek harita maliyeti | Başlangıçta 0 USD varsayımı kabul |
+| Sunucu tarafı harita servisi | V1 kapsamı dışında |
+| Adres gösterimi | V1'e eklenmeyecek |
+| Rota ve ETA | V1.1 kapsamında |
+| Kesin istek sınırları | BELİRSİZ olarak korunur |
+| Cihaz A test prototipi | Ürün direktörü onayladı; proje sahibi onayı bekleniyor |
+
+- Teknik düzeltme: MKDirections isteği cihazdan başlar, rota hesaplaması Apple sunucularında yapılır. Rapor düzeltildi.
+- Prototip kuralları: yalnızca yapay koordinatlar; gerçek konum izni yok; Supabase yok; üretim kodu ve nihai tasarıma dokunulmaz; ücretli servis/yeni hesap yok.
+- Ek kontroller: 10 üye işareti + 20 güvenli bölge performansı; internet kesilip gelince kendiliğinden toparlanma.
+- Kanıt: ekran görüntüsü/kayıt, cihaz modeli, iOS sürümü, gözlemler. Gerçek cihaz kanıtı olmadan PASS yok.

@@ -56,7 +56,7 @@
 - **Ürün etkisi:** V1 mimarisi sunucuda Apple Maps kullanmıyor (Supabase sunucu tarafında harita veya coğrafi kodlama çağrısı yok). **Bu kota V1'i etkilemez.** Bir gün sunucu tarafında ters coğrafi kodlama düşünülürse 25.000/gün sınırı tüm VDOX Lab ekibi için ortak olur ve ölçeklenmede darboğaz yaratır.
 
 ## 3. V1.1 için rota ve ETA değerlendirmesi
-- `MKDirections` ile rota ve varış süresi (calculate / calculateETA) cihaz üzerinde, ek maliyetsiz kullanılabilir (2.1).
+- `MKDirections` ile rota ve varış süresi (calculate / calculateETA) ek maliyetsiz kullanılabilir (2.1). **Düzeltme (ürün direktörü):** İstek cihazdan başlatılır, ancak rota hesaplaması Apple sunucularında yapılır (Apple MKDirections belgesi: "ask the Apple servers to provide walking or driving directions"). Ağ bağlantısı gerekir.
 - Risk: Hız sınırı cihaz başına. "Beni almaya gel" akışında varış süresini sürekli güncellemek (her konum değişikliğinde istek) throttling'e takılır. Apple forumunda her konum güncellemesinde `calculate` çağıran bir geliştirici yaklaşık 10 saniye sonra sınıra takıldığını bildiriyor.
   Kaynak: https://developer.apple.com/forums/thread/689157
 - **V1.1 önerisi (Claude):**
@@ -86,4 +86,15 @@
 2. Apple Maps logosu ve yasal bağlantının harita panelleriyle çakışmadığının kontrolü.
 3. Kanıt: kısa ekran kaydı/ekran görüntüleri ve gözlem notu.
 
-Cihaz A testi, test prototipinin yazılıp cihaza yüklenmesi için proje sahibi ve ürün direktörü onayına bağlıdır (üretim kodu değil, ayrı test prototipi). Bu nedenle F0-12 şu an **IN PROGRESS** kalır.
+Ürün direktörü test prototipini onayladı (20.12.2026); proje sahibi onayı bekleniyor. F0-12 şu an **IN PROGRESS** kalır.
+
+### 6.1 Onaylı test kapsamı (ürün direktörü, 20.12.2026)
+Kurallar: yalnızca yapay koordinatlar; gerçek konum izni istenmez; Supabase bağlantısı yok; üretim koduna ve nihai tasarıma dokunulmaz; ücretli servis veya yeni hesap yok.
+Kontroller:
+1. Soğuk açılış
+2. Yakınlaştırma ve kaydırma
+3. Zayıf ağ
+4. Apple Maps logosu ve yasal bağlantı çakışması
+5. **Ek:** 10 aile üyesi işareti + 20 güvenli bölge birlikte gösterilirken performans
+6. **Ek:** İnternet kesilip geri geldiğinde haritanın kendiliğinden toparlanması
+Kanıt: ekran görüntüleri veya kısa ekran kaydı, cihaz modeli, iOS sürümü, gözlem sonuçları. Gerçek cihaz kanıtı incelenmeden PASS verilmez.
