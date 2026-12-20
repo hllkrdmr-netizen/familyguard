@@ -1,0 +1,11 @@
+F0-14 SOS tetikleme test prototipi — kanıt metni
+Cihaz: iPhone18,2 · iOS 27.0.1
+Ayarlar: basılı tutma 2.0 sn · iptal penceresi 3 sn
+
+Özet:
+Basılı tutma: başlama 6 · iptal 0 · tetikleme 6 · görev n=1 ort 3.07 sn (min 3.07, maks 3.07) · cep: başlama 0, tetikleme 0
+Dokun + iptal: başlama 5 · iptal 0 · tetikleme 5 · cep: başlama 0, tetikleme 0
+
+Görev sonuçları:
+Basılı tutma · 3.07 sn · tek el: hayır · VoiceOver: kapalı · yazı: small
+(olay günlüğü proje sahibinin mesajında; özet yukarıda)
