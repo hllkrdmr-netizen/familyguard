@@ -3680,3 +3680,10 @@ Yeni ürün özelliği veya araştırma turu başlatma.
 - F0-12 teknik fizibilite kapsamında kapanmıştır. **Üretim kodlaması ve nihai tasarım onayı verilmemiştir.**
 - Üretime aktarılacak beş zorunlu bulgu kaydedildi: `docs/TASARIM-GEREKSINIMLERI.md` (TG-01…TG-05), `docs/QA/URETIM-TEST-GEREKSINIMLERI.md` (UT-01…UT-05).
 - Rapor düzeltmeleri: eski "proje sahibi onayı bekleniyor" ifadesi güncellendi; "Debug derleme performansı etkilemez" kesin ifadesi kaldırıldı; ölçüm sınırları korundu.
+
+---
+
+## F0-14 — TEST PROTOTİPİ ONAYI (20.12.2026) [ÖZET KAYIT]
+- Ürün direktörü: sıradaki uygun Faz 0 çalışmasına geçilmesi talimatı (F0-12 PASS kararıyla birlikte).
+- Proje sahibi: F0-14 test prototipi planını onayladı ("evet").
+- Kapsam: `prototypes/F014SOSTest/`, Bundle ID `com.vdoxlab.covey.f014test` (yalnızca test). İki yöntem: basılı tutma ve dokun + kısa iptal penceresi. Tek el, VoiceOver, büyük yazı denemeleri. Konum, Supabase, ağ, gerçek SOS gönderimi yok. App Store Connect kaydı yok. Ekran tasarım değildir (Faz 0 genel kural 3).

@@ -51,4 +51,6 @@ Claude depoya yazar; ChatGPT yalnızca okur; ürün direktörü kararları proje
 | F0-10 | BLOCKED (Pro organizasyon erişimi yok) |
 | F0-11 | NOT STARTED |
 | F0-12 | **PASS** (ürün direktörü, 20.12.2026) — teknik fizibilite kapsamında kapandı; rapor `docs/QA/faz0/F0-12-MAPKIT-RAPORU.md`, kanıtlar `docs/QA/faz0/F0-12-KANIT/`; 5 zorunlu bulgu `docs/TASARIM-GEREKSINIMLERI.md` ve `docs/QA/URETIM-TEST-GEREKSINIMLERI.md` içinde |
-| F0-13 … F0-19 | NOT STARTED |
+| F0-13 | NOT STARTED |
+| F0-14 | IN PROGRESS — test prototipi onaylandı ve yazıldı (`prototypes/F014SOSTest/`); cihaz denemeleri bekleniyor |
+| F0-15 … F0-19 | NOT STARTED |
