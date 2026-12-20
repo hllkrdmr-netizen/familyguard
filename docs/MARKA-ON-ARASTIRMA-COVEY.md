@@ -29,3 +29,7 @@ Aile güvenliği/konum kategorisinde "Covey" adlı uygulama bulunamadı.
 ## 4. Not
 - İç kod adı "FamilyGuard" App Store'da başka bir uygulamanın adı ("FamilyGuard by Trisha AI", aile konum uygulaması). Kod adı içeride kaldığı sürece sorun değil; mağazada kullanılmamalı.
 - Marka tescili yapılmayacağı için ana risk: aynı ad sahibinden ihtar veya App Store ad şikâyeti.
+
+## 5. Proje sahibi kararı (20.12.2026)
+Proje sahibi, Bölüm 1 ve 2'deki riskleri gördükten sonra **Covey ile devam** kararı verdi ("devam").
+Kalan kontroller: TÜRKPATENT (elle), TMview/EUIPO (elle), sosyal medya kullanıcı adları; ardından ürün direktörüne bildirim.
