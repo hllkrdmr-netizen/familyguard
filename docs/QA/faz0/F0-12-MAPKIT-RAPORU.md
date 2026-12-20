@@ -1,0 +1,89 @@
+# F0-12 · MapKit Servis Sınırları — Belge Araştırması Raporu
+
+**Tarih:** 20.12.2026
+**Durum:** IN PROGRESS. Belge araştırması tamamlandı; prototipte harita yükleme davranışı (Cihaz A) bekliyor. **PASS değil.**
+**Kapsam:** Görev listesindeki F0-12: V1'de kullanılan MapKit özelliklerinin sınırları ve V1.1 için rota/ETA erişimi.
+**Yöntem:** Yalnızca Apple'ın resmî belgeleri ve Apple Developer Forums'taki Apple DTS mühendis yanıtları. Hesap açılmadı, ödeme yapılmadı, kod yazılmadı.
+
+---
+
+## 1. Şartnamedeki harita kullanımı (V1)
+- Harita Apple MapKit ile gösterilir (SPEC 266). Ücretli üçüncü taraf harita zorunlu değil (SPEC 99).
+- Aile haritası: yetkili üyelerin son konumları ve harita açıkken Private Broadcast (SPEC 267, 525).
+- G06 Güvenli bölgeler: haritadan seçim ve yarıçap (SPEC 666).
+- "Beni almaya gel" akışında V1'de rota hesaplama, sürekli yolculuk takibi ve otomatik varış tahmini yok (SPEC 359). Rota ve ETA V1.1 konusu (T-12).
+- Şartnamede ters coğrafi kodlama (koordinattan adres) veya adres arama açıkça tanımlanmamış.
+
+## 2. Bulgular
+
+### 2.1 Yerel (native) MapKit — maliyet
+- **BULGU:** Yerel uygulamada MapKit kullanmanın Apple Developer Program üyeliği dışında ek bir maliyeti yok. Apple DTS'nin forumdaki kabul edilmiş yanıtı böyle.
+  Kaynak: https://developer.apple.com/forums/thread/127493
+- **Sonuç:** Harita gösterimi (karo yükleme, işaretler, kullanıcı konumu) için kota veya fatura beklenmiyor. Şartnamedeki "V1 harita gösterimi ek maliyet ve kota sorunu yaratmaz" varsayımı belgelerle destekleniyor.
+
+### 2.2 Yerel MapKit — hız sınırları (throttling)
+- **BULGU:** Bazı yerel MapKit servislerinde cihaz başına hız sınırı var (örneğin coğrafi kodlama). Sınırlara ancak normal bir kullanıcının makul hızını aşan istekler gönderilirse takılınıyor.
+  Kaynak: https://developer.apple.com/forums/thread/127493
+- **BULGU:** Yerel MapKit sınırlarının sabit sayıları yok; Apple bunları "kullanıcı hızında" diye tarif ediyor. Hız sınırı hatası alan bir uygulama, Apple'a göre uygulama mantığında bir hata gösteriyor.
+  Kaynak: https://developer.apple.com/forums/thread/654501
+- **BULGU (MKDirections):** Cihaz kısa sürede çok fazla istek gönderirse uygulama `MKError.Code.loadingThrottled` hatası alabilir.
+  Kaynak: https://developer.apple.com/documentation/mapkit/mkdirections.md
+- **BULGU (hata davranışı):** `loadingThrottled` alındığında sonraki istek bir süre ertelenmeli (Apple forum yanıtı).
+  Kaynak: https://developer.apple.com/forums/thread/786947
+- **BELİRSİZ:** Kesin sayılar resmî olarak yayımlanmamış. Forumlarda geliştiriciler "dakikada yaklaşık 50" gibi gözlemler paylaşıyor; bunlar resmî değil, plan için kullanılmamalı.
+
+### 2.3 Coğrafi kodlama (CLGeocoder) — sınırlar ve iOS 26 değişikliği
+- **BULGU:** Coğrafi kodlama istekleri uygulama başına hız sınırına tabi. Sınır aşılınca `CLError.Code.network` hatası döner. Apple'ın kuralları:
+  - Bir kullanıcı eylemi için en fazla bir istek gönderilmeli.
+  - Aynı konum için önceki sonuç tekrar kullanılmalı.
+  - Hareket halindeyken otomatik güncellemede tipik olarak dakikada birden fazla istek gönderilmemeli.
+  - Uygulama arka plandayken veya sonuç hemen görülmeyecekken istek başlatılmamalı.
+  Kaynak: https://developer.apple.com/documentation/corelocation/clgeocoder.md
+- **BULGU:** `CLGeocoder`'ın erişilebilirliği "iOS 5.0 – 26.0" olarak işaretli; yani iOS 26'da kullanımdan kaldırılmış (deprecated).
+  Kaynak: aynı belge.
+- **ÇIKARIM (doğrulanacak):** Minimum sürüm iOS 17 olduğu için adres gösterimi gerekirse iOS 17–25'te `CLGeocoder`, iOS 26+ için MapKit'in yeni ters coğrafi kodlama API'si gerekebilir. Yeni API'nin adı ve kullanılabilirliği uygulama aşamasında Apple belgesiyle ayrıca doğrulanmalı.
+- **Ürün etkisi:** V1'de adres gösterimi zaten tanımlı değil. Eklenirse en fazla kullanıcı eylemi başına bir istek, önbellek ve arka planda istek yok kuralı uygulanmalı. Ayrıca adres kişisel veri olduğundan bildirimlerde kullanılmaz (SPEC 504).
+
+### 2.4 MapKit JS ve Apple Maps Server API (sunucu tarafı)
+- **BULGU:** Apple Maps Server API, MapKit JS ile ortak olarak ekip başına günde 25.000'e kadar servis çağrısı sağlıyor.
+  Kaynak: https://developer.apple.com/documentation/applemapsserverapi.md
+- **BULGU:** MapKit JS için günlük ücretsiz limit, Apple Developer Program üyeliği başına 250.000 harita görüntüleme ve 25.000 servis çağrısı.
+  Kaynak: https://developer.apple.com/forums/thread/127493
+- **BULGU:** Kota aşılırsa istek hata ile döner (TooManyRequests). Daha fazla kapasite için Apple'ın kapasite artışı formu doldurulmalı (Apple DTS yanıtı).
+  Kaynak: https://developer.apple.com/forums/thread/818109
+- **BELİRSİZ:** Bir forum kullanıcısı panelde kotanın aylık göründüğünü bildiriyor; resmî belge günlük diyor. Sunucu tarafı kullanım planlanırsa güncel durum panelden doğrulanmalı.
+  Kaynak: https://developer.apple.com/forums/thread/782750
+- **Ürün etkisi:** V1 mimarisi sunucuda Apple Maps kullanmıyor (Supabase sunucu tarafında harita veya coğrafi kodlama çağrısı yok). **Bu kota V1'i etkilemez.** Bir gün sunucu tarafında ters coğrafi kodlama düşünülürse 25.000/gün sınırı tüm VDOX Lab ekibi için ortak olur ve ölçeklenmede darboğaz yaratır.
+
+## 3. V1.1 için rota ve ETA değerlendirmesi
+- `MKDirections` ile rota ve varış süresi (calculate / calculateETA) cihaz üzerinde, ek maliyetsiz kullanılabilir (2.1).
+- Risk: Hız sınırı cihaz başına. "Beni almaya gel" akışında varış süresini sürekli güncellemek (her konum değişikliğinde istek) throttling'e takılır. Apple forumunda her konum güncellemesinde `calculate` çağıran bir geliştirici yaklaşık 10 saniye sonra sınıra takıldığını bildiriyor.
+  Kaynak: https://developer.apple.com/forums/thread/689157
+- **V1.1 önerisi (Claude):**
+  1. ETA'yı yalnızca hareket eden yetişkinin cihazı hesaplar; bekleyen taraf sonucu sunucudan alır. Böylece bir aile için tek cihazdan istek gider.
+  2. Yeniden hesaplama yalnızca anlamlı mesafe ve süre geçince yapılır (eşik değerleri V1.1'de ölçülerek belirlenir).
+  3. `loadingThrottled` alınca geri çekilip bekleme süresi artırılır; ekranda son ETA'nın zamanı gösterilir.
+  4. Rota çizgisi bir kez hesaplanır, her güncellemede yeniden istenmez.
+- Bu öneriler V1 kapsamına girmez; yalnızca V1.1 yol haritası için not.
+
+## 4. Lisans ve atıf
+- MapKit lisansına göre Apple, MapKit servisini ve API'lerini önceden bildirimde bulunarak veya bulunmadan değiştirebilir; gerekli uyarlamaların maliyeti geliştiriciye aittir (forumda alıntılanan lisans maddesi 3.1).
+  Kaynak: https://developer.apple.com/forums/thread/120637
+- Harita üzerindeki Apple Maps logosu ve yasal bağlantı yerel MapKit'te otomatik gösterilir; özel tasarımda (Soft Premium) bu öğeler gizlenmemeli veya üstü kapatılmamalı. **Doğrulanacak:** Tasarım aşamasında harita bilgi panellerinin bu öğelerle çakışmadığı cihazda kontrol edilecek.
+
+## 5. Sonuç
+| Konu | Sonuç |
+|---|---|
+| V1 harita gösterimi maliyeti | Ek maliyet yok (BULGU) |
+| V1 harita gösterimi kotası | Sabit kota yok; yalnızca anormal istek hızında throttling (BULGU) |
+| Sunucu tarafı Apple Maps kotası | 25.000 servis çağrısı/gün/ekip; V1 kullanmıyor (BULGU) |
+| Coğrafi kodlama | Uygulama başına hız sınırı; CLGeocoder iOS 26'da kullanımdan kaldırıldı (BULGU); V1'de yok |
+| V1.1 rota/ETA | Kullanılabilir; sürekli güncellemede throttling riski; tasarım önerisi Bölüm 3 |
+| Kesin throttling sayıları | BELİRSİZ (Apple yayımlamıyor) |
+
+## 6. PASS için kalanlar
+1. Cihaz A üzerinde test prototipinde harita yükleme: soğuk açılış, yakınlaştırma ve kaydırma, çevrimdışı/zayıf ağ, aile üyesi işaretleri (yapay koordinatlarla; gerçek konum kullanılmaz, hukuki ön değerlendirme kuralı).
+2. Apple Maps logosu ve yasal bağlantının harita panelleriyle çakışmadığının kontrolü.
+3. Kanıt: kısa ekran kaydı/ekran görüntüleri ve gözlem notu.
+
+Cihaz A testi, test prototipinin yazılıp cihaza yüklenmesi için proje sahibi ve ürün direktörü onayına bağlıdır (üretim kodu değil, ayrı test prototipi). Bu nedenle F0-12 şu an **IN PROGRESS** kalır.
