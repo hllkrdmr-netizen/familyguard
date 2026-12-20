@@ -7,6 +7,8 @@ Tüm koordinatlar yapay; konum izni istenmedi.
 |---|---|---|---|
 | 01 | 01-xcode-ile-ilk-acilis.png | İlk kurulum, Xcode'dan başlatma | Derleme ve çalışma hatasız. Soğuk açılış 8,08/9,40 sn — **geçersiz** (hata ayıklayıcı bağlı, kurulum dahil). 19 fps boşta — anlamsız (ProMotion durağan ekranda düşürür). Apple "Harita" logosu ve "Yasal" bağlantısı panelin üstünde görünür (yer aç: AÇIK). |
 | 02 | 02-soguk-acilis-1.png | Soğuk açılış 1 (uygulama değiştiriciden kapatılıp ana ekrandan açıldı) | Çizim başladı **0,25 sn**, tamamen çizildi **0,33 sn**. Not: karolar önceki çalıştırmadan önbellekte; bu "önbellekli soğuk açılış". 118 fps (120 Hz ProMotion). |
+| 03 | 03-stres-10-isaret-20-bolge.png | Stres testi: 10 işaret + 20 bölge açık | 18,9 sn · ort. **118 fps** · takılma **18** (~2.230 karenin ~%0,8'i) · en uzun kare **107 ms**. Uzun kare büyük olasılıkla geniş yakınlaştırmada (25 km) yeni karo yüklenirken. |
 
 ## Tasarım notları
 - Üst ölçüm çubuğu 3 numaralı işaretin yarısını kapatıyor. Gerçek tasarımda üst panel varsa haritanın üst kenar boşluğu (layoutMargins / görünür bölge) da ayarlanmalı.
+- **Bulgu:** Haritadaki işaretler Apple "Yasal" bağlantısının üstüne binebiliyor (03'te 8 numaralı işaret "Yasal" yazısını kapatıyor). layoutMargins logoyu panelin üstünde tutuyor, ama işaretleri engellemiyor. Gerçek tasarımda logo/yasal alanı çevresinde işaret yerleşimi veya kamera kenar boşluğu düşünülmeli; App Review riski açısından ürün direktörüne bildirilecek.
