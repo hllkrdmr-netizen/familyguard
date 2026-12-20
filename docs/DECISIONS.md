@@ -3668,3 +3668,5 @@ Yeni ürün özelliği veya araştırma turu başlatma.
 - Prototip kuralları: yalnızca yapay koordinatlar; gerçek konum izni yok; Supabase yok; üretim kodu ve nihai tasarıma dokunulmaz; ücretli servis/yeni hesap yok.
 - Ek kontroller: 10 üye işareti + 20 güvenli bölge performansı; internet kesilip gelince kendiliğinden toparlanma.
 - Kanıt: ekran görüntüsü/kayıt, cihaz modeli, iOS sürümü, gözlemler. Gerçek cihaz kanıtı olmadan PASS yok.
+
+- **Proje sahibi onayı (20.12.2026):** Test prototipi onaylandı. `prototypes/` altında ayrı; Bundle ID `com.vdoxlab.covey.f012test` yalnızca test; gerçek konum, Supabase ve üretim kodu yok; App Store Connect kaydı yok; fiziksel cihaz kurulumu proje sahibiyle adım adım; kanıtlar ürün direktörüne sunulacak; F0-12 kanıt değerlendirilene kadar IN PROGRESS.

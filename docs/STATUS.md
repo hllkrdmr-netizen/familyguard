@@ -50,5 +50,5 @@ Claude depoya yazar; ChatGPT yalnızca okur; ürün direktörü kararları proje
 | F0-09 | IN PROGRESS (araştırma) |
 | F0-10 | BLOCKED (Pro organizasyon erişimi yok) |
 | F0-11 | NOT STARTED |
-| F0-12 | IN PROGRESS — belge araştırması tamamlandı (`docs/QA/faz0/F0-12-MAPKIT-RAPORU.md`); Cihaz A prototipi ürün direktörünce onaylandı, proje sahibi onayı bekleniyor |
+| F0-12 | IN PROGRESS — belge araştırması tamamlandı (`docs/QA/faz0/F0-12-MAPKIT-RAPORU.md`); test prototipi onaylandı ve yazıldı (`prototypes/F012MapTest/`); cihaz kurulumu ve kanıt bekleniyor |
 | F0-13 … F0-19 | NOT STARTED |
