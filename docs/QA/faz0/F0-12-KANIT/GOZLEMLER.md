@@ -10,6 +10,7 @@ Tüm koordinatlar yapay; konum izni istenmedi.
 | 03 | 03-stres-10-isaret-20-bolge.png | Stres testi: 10 işaret + 20 bölge açık | 18,9 sn · ort. **118 fps** · takılma **18** (~2.230 karenin ~%0,8'i) · en uzun kare **107 ms**. Uzun kare büyük olasılıkla geniş yakınlaştırmada (25 km) yeni karo yüklenirken. |
 | 04 | 04-stres-yuksuz.png | Stres testi: işaret ve bölge kapalı | 18,9 sn · ort. **119 fps** · takılma **7** · en uzun kare **32 ms**. Dikkat: 03'te yüklenen karolar bu çalıştırmada önbellekteydi; fark yalnızca yüke bağlanamaz → yüklü test önbellekli karolarla tekrarlanacak (05). |
 | 05 | 05-stres-yuklu-onbellekli.png | Stres testi: 10 işaret + 20 bölge, karolar önbellekte | 19,0 sn · ort. **120 fps** · takılma **4** · en uzun kare **24 ms**. |
+| 06 | 06-logo-yer-ac-kapali.png | Logo/yasal bağlantı: "yer aç" KAPALI | Apple "Harita" logosu ve "Yasal" bağlantısı ekranda **hiç görünmüyor**; tamamen alt panelin arkasında kalıyor. Karşılaştırma: 01–05'te "yer aç" AÇIKKEN ikisi de panelin üstünde görünür. **Sonuç:** Haritanın üstüne panel konan her ekranda MKMapView layoutMargins (veya eşdeğeri) panel yüksekliğine göre ayarlanmak zorunda. |
 
 **Stres sonucu:** Önbellekli koşulda yüklü (05: 4 takılma, 24 ms) ile yüksüz (04: 7 takılma, 32 ms) arasında ölçülebilir fark yok; farklar ölçüm gürültüsü içinde. 10 işaret + 20 bölge iPhone 17 Pro Max'te performans sorunu yaratmıyor. 03'teki 107 ms'lik tek uzun kare ve 18 takılma, karoların ağdan ilk kez indirilmesiyle ilişkili görünüyor (çıkarım). Not: Eski/düşük donanımlı cihazda (iOS 17 cihazı) tekrarlanmadı.
 
